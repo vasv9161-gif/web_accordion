@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- совместимость с int expl (с хромом и так все норм) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- адаптация под телефон -->
+    <title>Accordion Menu</title> <!-- заголовок вкладки -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- гл контейнер -->
+    <div class="container">
+        <div class="accordion-wrapper">
+            <h1 class="accordion-title">Аккордеон CSS</h1> <!-- заголовок\  -->
+            
+            <section>
+                <!-- элемент 1 -->
+                <div class="accordion-item">
+                    <!-- радио кнопка для создания "переключателя" с уникальным id для связи с label -->
+                    <input type="radio" name="accordion" id="item1" checked> <!-- checked чтобы был открытым по умолчанию -->
+                    <label for="item1" class="accordion-label">котяра прикольный</label>
+                    <div class="image-container"> <!-- контейнер для изображения -->
+                        <label for="item1" class="image-label"> <!-- связь с радио кнопкой -->
+                            <img src="images/image1.jpg" alt="Image 1">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- элемент 2 -->
+                <div class="accordion-item">
+                    <input type="radio" name="accordion" id="item2">
+                    <label for="item2" class="accordion-label">котяра белый</label>
+                    <div class="image-container">
+                        <label for="item2" class="image-label">
+                            <img src="images/image2.jpg" alt="Image 2">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- элемент 3 -->
+                <div class="accordion-item">
+                    <input type="radio" name="accordion" id="item3">
+                    <label for="item3" class="accordion-label">черный котяра</label>
+                    <div class="image-container">
+                        <label for="item3" class="image-label">
+                            <img src="images/image3.jpg" alt="Image 3">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- элемент 4 -->
+                <div class="accordion-item">
+                    <input type="radio" name="accordion" id="item4">
+                    <label for="item4" class="accordion-label">собачка смешная</label>
+                    <div class="image-container">
+                        <label for="item4" class="image-label">
+                            <img src="images/image4.jpg" alt="Image 4">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- элемент 5 -->
+                <div class="accordion-item">
+                    <input type="radio" name="accordion" id="item5">
+                    <label for="item5" class="accordion-label">мухтар</label>
+                    <div class="image-container">
+                        <label for="item5" class="image-label">
+                            <img src="images/image5.jpg" alt="Image 5">
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

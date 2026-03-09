@@ -1,0 +1,272 @@
+/*обнуляем отступы и настройки браузера*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*импортируем шрифт*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/*основной контейнер(фон, центрирование)*/
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background-image: linear-gradient(to bottom right, #FDFCFB, #E2D1C3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+/*фикс ширина*/
+.accordion-wrapper {
+    width: 700px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*стили заголовка аккордеона*/
+.accordion-title {
+    color: #5a4e42;
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+/*контейнер дял всех элементов*/
+.container section {
+    width: 700px;
+    max-width: 100%;
+    margin: 5px;
+}
+
+/*стили отдельного пункта*/
+.accordion-item {
+    margin-bottom: 8px;
+    opacity: 0.95;
+    transition: opacity 0.3s ease;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/*эффект при наведении на пункт*/
+.accordion-item:hover {
+    opacity: 1;
+}
+
+/*кликабельная обл*/
+.accordion-label {
+    display: block;
+    padding: 18px 45px 18px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #8b7a6b;
+    list-style: none;
+    outline: none;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    width: 100%;
+}
+
+/*эффект при наведении на заголовок*/
+.accordion-label:hover {
+    background: #E2D1C3;
+    color: #5a4e42;
+    font-weight: 700;
+}
+
+/*стрелка при наведении*/
+.accordion-label:hover::after {
+    border-color: #5a4e42;
+}
+
+
+.accordion-label::after {
+    position: absolute;
+    content: '';
+    top: 50%;
+    right: 20px;
+    width: 14px;
+    height: 14px;
+    border: solid #8b7a6b;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+.image-container {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*обертка чтобы клик работал*/
+.image-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+/*стили для картинки*/
+.image-label img {
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    display: block;
+    padding: 25px;
+    object-fit: contain;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/*предпросмотр при наведении*/
+.accordion-item:hover .image-container {
+    max-height: 200px;
+    transition: max-height 0.3s ease;
+}
+
+/*эффект при наведении на изображение в режиме предпросмотра*/
+.accordion-item:hover .image-label img {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+/*скрываем радиокнопки*/
+.accordion-item input[type="radio"] {
+    display: none;
+}
+
+/*открытый пункт*/
+.accordion-item input[type="radio"]:checked + .accordion-label {
+    background: #E2D1C3;
+    color: #5a4e42;
+    font-weight: 700;
+}
+
+/*выбор пункта */ 
+.accordion-item input[type="radio"]:checked + .accordion-label::after {
+    border-color: #5a4e42;
+    transform: translateY(-30%) rotate(-135deg);
+}
+
+/*показ изображения */
+.accordion-item input[type="radio"]:checked ~ .image-container {
+    max-height: 500px;
+    transition: max-height 0.5s ease-in;
+}
+
+/*убирает эфект наведения для открытой картинки*/
+.accordion-item input[type="radio"]:checked ~ .image-container .image-label img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.accordion-item:hover input[type="radio"]:checked ~ .image-container {
+    max-height: 500px;
+}
+
+.accordion-item:hover input[type="radio"]:checked ~ .image-container .image-label img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/*адаптация под планшеты*/
+@media (max-width: 820px) {
+    .accordion-wrapper {
+        width: 600px;
+    }
+    
+    .accordion-title {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+    
+    .container section {
+        width: 600px;
+    }
+    
+    .accordion-item {
+        border-radius: 18px;
+        margin-bottom: 6px;
+    }
+    
+    .accordion-label {
+        font-size: 18px;
+        font-weight: 600;
+        padding: 15px 40px 15px 15px;
+    }
+    
+    .image-label img {
+        padding: 20px;
+        max-height: 350px;
+    }
+    
+    .accordion-label::after {
+        width: 12px;
+        height: 12px;
+        border-width: 0 2.5px 2.5px 0;
+    }
+}
+
+/*адаптация под телефоны*/
+@media (max-width: 568px) {
+    .accordion-wrapper {
+        width: 100%;
+    }
+    
+    .accordion-title {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #5a4e42;
+    }
+    
+    .container section {
+        width: 100%;
+    }
+    
+    .accordion-item {
+        border-radius: 15px;
+        margin-bottom: 5px;
+    }
+    
+    .accordion-label {
+        font-size: 16px;
+        font-weight: 600;
+        padding: 12px 35px 12px 12px;
+    }
+    
+    .image-label img {
+        padding: 15px;
+        max-height: 250px;
+    }
+    
+    .accordion-label::after {
+        width: 10px;
+        height: 10px;
+        border-width: 0 2px 2px 0;
+        right: 15px;
+    }
+}
